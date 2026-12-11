@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><title>Form Buku</title></head> 
 <body><h1>{{ $buku->exists ? 'Ubah Buku' : 'Tambah Buku' }}</h1> 
 <form method="POST" action="{{ $buku->exists ? route('buku.update',$buku) : route('buku.store') }}"> 
-@csrf 
+{{ '{{-- @csrf --}}' }}
 @if ($buku->exists) @method('PUT') @endif 
 <p>Kode <input name="kode" value="{{ old('kode',$buku->kode) }}"></p> 
 <p>Judul <input name="judul" value="{{ old('judul',$buku->judul) }}"></p> 

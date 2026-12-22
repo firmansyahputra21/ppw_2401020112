@@ -1,6 +1,9 @@
 <!DOCTYPE html> 
 <html lang="id"><head><meta charset="utf-8"><title>Daftar Buku</title></head> 
-<body><h1>Daftar Buku</h1>  
+<body><h1>Daftar Buku</h1>
+@if ($errors->any())
+<ul>@foreach ($errors->all() as $pesan)<li>{{ $pesan }}</li>@endforeach</ul>
+@endif  
 <p>Masuk sebagai {{ auth()->user()->name }} ({{ auth()->user()->role }})</p> 
 <form method="POST" action="{{ route('logout') }}">@csrf 
 <button type="submit">Keluar</button></form> 
